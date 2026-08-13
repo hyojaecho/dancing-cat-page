@@ -1,0 +1,153 @@
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cat-wrapper {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.3s ease;
+}
+
+.dancing-cat {
+  width: 200px;
+  height: 240px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: filter 0.3s ease;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+.control-btn {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  min-width: 150px;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn.active {
+  background: rgba(76, 175, 80, 0.8);
+}
+
+.control-btn.active:hover {
+  background: rgba(76, 175, 80, 1);
+}
+
+.animation-modes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.mode-btn {
+  padding: 10px 15px;
+  font-size: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.mode-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.mode-btn.active {
+  background: rgba(255, 193, 7, 0.8);
+  border-color: rgba(255, 193, 7, 1);
+  color: #333;
+}
+
+.mode-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .dancing-cat-container {
+    gap: 30px;
+    padding: 15px;
+  }
+
+  .cat-wrapper {
+    padding: 30px;
+  }
+
+  .dancing-cat {
+    width: 150px;
+    height: 180px;
+  }
+
+  .animation-modes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mode-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    gap: 20px;
+  }
+
+  .cat-wrapper {
+    padding: 20px;
+  }
+
+  .dancing-cat {
+    width: 120px;
+    height: 144px;
+  }
+
+  .control-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    min-width: 120px;
+  }
+
+  .animation-modes {
+    gap: 8px;
+  }
+
+  .mode-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
